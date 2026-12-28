@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consulta de Benefícios</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Consulta de Benefícios</h1>
+      <p>Consolidação de benefícios por colaborador</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel uploads">
+      <div>
+        <h2>Importar arquivos</h2>
+        <p class="muted">Selecione os dois relatórios para cruzar opções, solicitações e valores.</p>
+      </div>
+      <label class="filebox">
+        <span>Arquivo 1 — Opções VA, VR e VT</span>
+        <input id="arquivoOpcoes" type="file" accept=".xlsx,.xls">
+      </label>
+      <label class="filebox">
+        <span>Arquivo 2 — Relação de vales</span>
+        <input id="arquivoVales" type="file" accept=".xlsx,.xls">
+      </label>
+      <button id="btnImportar">Processar arquivos</button>
+      <p id="status" class="status" role="status"></p>
+      <p class="muted rule-note">
+        Regra de cálculo: Alimentação e Refeição mantêm os valores integrais;
+        Meio a Meio aplica 50% sobre Total, Empresa e Colab. A quantidade não é alterada.
+      </p>
+    </section>
+
+    <section class="stats">
+      <article class="stat"><span>Colaboradores</span><strong id="statPessoas">0</strong></article>
+      <article class="stat"><span>Solicitações/benefícios</span><strong id="statItens">0</strong></article>
+      <article class="stat"><span>Total consolidado</span><strong id="statTotal">R$ 0,00</strong></article>
+    </section>
+
+    <section class="panel">
+      <h2>Filtros</h2>
+      <div class="filters">
+        <input id="fNome" placeholder="Pesquisar por nome ou cadastro">
+        <select id="fDepot"><option value="">Todos os DEPOTs</option></select>
+        <select id="fOpcao"><option value="">Todas as opções</option></select>
+        <select id="fTipo"><option value="">Todos os tipos</option></select>
+        <select id="fSolic"><option value="">Todas as solicitações</option></select>
+        <button class="secondary" id="btnLimpar">Limpar filtros</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="tabletop">
+        <h2>Colaboradores</h2>
+        <span id="contador" class="muted">0 registros</span>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cadastro</th>
+              <th>Colaborador</th>
+              <th>DEPOT</th>
+              <th>Opção</th>
+              <th>Benefícios</th>
+              <th>VA</th>
+              <th>VR</th>
+              <th>Total consolidado</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="linhas">
+            <tr><td colspan="9" class="empty">Importe os dois arquivos para visualizar os colaboradores.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="dialog">
+      <button id="fechar" class="close" aria-label="Fechar">×</button>
+      <h2 id="detNome">Detalhes</h2>
+      <p id="detInfo" class="muted"></p>
+      <h3>Opções e benefícios cadastrados</h3>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr><th>Origem</th><th>Opção / Tipo</th><th>Operadora / Solic.</th><th>Qtd</th><th>Total</th><th>Empresa</th><th>Colab.</th></tr>
+          </thead>
+          <tbody id="detOpcoes"></tbody>
+        </table>
+      </div>
+      <h3>Consolidação</h3>
+      <div class="totais" id="detTotais"></div>
+    </div>
+  </div>
+
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
