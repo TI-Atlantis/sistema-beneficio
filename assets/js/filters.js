@@ -16,6 +16,7 @@ export function popularSelect(id, valores, label) {
 
 export function atualizarFiltros() {
   popularSelect('fDepot', new Set(state.colaboradores.flatMap(pessoa => pessoa.depots)), 'Todos os DEPOTs');
+  popularSelect('fOperadora', new Set(state.colaboradores.flatMap(pessoa => pessoa.operadoras)), 'Todas as operadoras');
   popularSelect('fOpcao', new Set(state.colaboradores.flatMap(pessoa => pessoa.opcoes.map(item => item.opcao))), 'Todas as opções');
   popularSelect('fTipo', new Set(state.colaboradores.flatMap(pessoa => [
     ...pessoa.opcoes.map(item => item.tipo),
@@ -27,6 +28,7 @@ export function atualizarFiltros() {
 export function aplicarFiltros() {
   const nome = chaveNome($('fNome').value);
   const depot = $('fDepot').value;
+  const operadora = $('fOperadora').value;
   const opcao = $('fOpcao').value;
   const tipo = $('fTipo').value;
   const solicitacao = $('fSolic').value;
@@ -37,6 +39,7 @@ export function aplicarFiltros() {
 
     return bateNome
       && (!depot || pessoa.depots.includes(depot))
+      && (!operadora || pessoa.operadoras.includes(operadora))
       && (!opcao || pessoa.opcoes.some(item => texto(item.opcao) === opcao))
       && (!tipo || itens.some(item => item.tipo === tipo))
       && (!solicitacao || pessoa.vales.some(item => item.solic === solicitacao));

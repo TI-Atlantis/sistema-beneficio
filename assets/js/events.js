@@ -38,7 +38,7 @@ async function importar() {
 }
 
 function limparFiltros() {
-  ['fNome', 'fDepot', 'fOpcao', 'fTipo', 'fSolic'].forEach(id => { $(id).value = ''; });
+  ['fNome', 'fDepot', 'fOperadora', 'fOpcao', 'fTipo', 'fSolic'].forEach(id => { $(id).value = ''; });
   renderizar(state.colaboradores);
   atualizarIndicadores();
 }
@@ -52,7 +52,7 @@ export function inicializarEventos() {
     $('status').textContent = resultado.mensagem;
   });
 
-  ['fNome', 'fDepot', 'fOpcao', 'fTipo', 'fSolic'].forEach(id => {
+  ['fNome', 'fDepot', 'fOperadora', 'fOpcao', 'fTipo', 'fSolic'].forEach(id => {
     $(id).addEventListener(id === 'fNome' ? 'input' : 'change', () => {
       const lista = aplicarFiltros();
       renderizar(lista);

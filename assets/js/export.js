@@ -15,6 +15,7 @@ function dadosDaTabela(pessoa) {
     beneficios: tipos.length > 4
       ? `${tipos.slice(0, 4).join(' | ')} | +${tipos.length - 4}`
       : tipos.join(' | ') || '—',
+    operadora: pessoa.operadoras.join(', ') || '—',
     va: Number(pessoa.soma.va) || 0,
     vr: Number(pessoa.soma.vr) || 0,
     total: Number(pessoa.soma.total) || 0
@@ -44,6 +45,7 @@ export function exportarParaExcel(lista) {
       Cadastro: dados.cadastro,
       Colaborador: dados.colaborador,
       DEPOT: dados.depot,
+      'Operadora de Transporte': dados.operadora,
       Opção: dados.opcao,
       Benefícios: dados.beneficios,
       VA: dados.va,
@@ -54,13 +56,13 @@ export function exportarParaExcel(lista) {
 
   const planilha = XLSX.utils.json_to_sheet(linhas);
   planilha['!cols'] = [
-    { wch: 12 }, { wch: 34 }, { wch: 16 }, { wch: 32 },
+    { wch: 12 }, { wch: 34 }, { wch: 16 }, { wch: 28 }, { wch: 32 },
     { wch: 42 }, { wch: 16 }, { wch: 16 }, { wch: 20 }
   ];
 
   const intervalo = XLSX.utils.decode_range(planilha['!ref']);
   for (let linha = intervalo.s.r + 1; linha <= intervalo.e.r; linha += 1) {
-    for (const coluna of [5, 6, 7]) {
+    for (const coluna of [6, 7, 8]) {
       const celula = planilha[XLSX.utils.encode_cell({ r: linha, c: coluna })];
       if (celula) celula.z = 'R$ #,##0.00';
     }

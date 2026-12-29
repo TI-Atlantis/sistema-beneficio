@@ -60,6 +60,7 @@ function processarOpcoes(workbook, mapa) {
     if (!texto(nome)) continue;
 
     const pessoa = obterOuCriar(mapa, {
+      cad: valorCampo(row, ['CAD', 'CADASTRO']),
       nome,
       depot: texto(valorCampo(row, ['DEPOT']))
     });
@@ -161,6 +162,7 @@ export function consolidar(opcoesFile, valesFile) {
     .map(pessoa => ({
       ...pessoa,
       depots: Array.from(pessoa.depots),
+      operadoras: [...new Set(pessoa.opcoes.map(item => texto(item.operadora)).filter(Boolean))],
       quantidadeBeneficios: pessoa.opcoes.length + pessoa.vales.length
     }))
     .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));

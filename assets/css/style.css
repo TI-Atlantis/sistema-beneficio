@@ -62,13 +62,13 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .stat span { display: block; margin-bottom: 9px; color: var(--ink-500); font-size: 13px; }
 .stat strong { color: var(--green-800); font-size: 25px; }
 
-.filters { display: grid; grid-template-columns: 2fr repeat(4, 1fr) auto auto; gap: 10px; }
+.filters { display: grid; grid-template-columns: 2fr repeat(5, 1fr) auto auto; gap: 10px; }
 input, select { min-width: 0; width: 100%; padding: 11px 12px; color: var(--ink-900); background: #fff; border: 1px solid #c9ddd1; border-radius: 9px; }
 
 .tabletop { display: flex; align-items: center; justify-content: space-between; }
 .tabletop h2 { margin: 0 0 15px; }
 .tablewrap { overflow: auto; }
-table { width: 100%; min-width: 980px; border-collapse: collapse; }
+table { width: 100%; min-width: 1120px; border-collapse: collapse; }
 th, td { padding: 13px 12px; text-align: left; border-bottom: 1px solid #edf3ef; font-size: 13px; }
 th { color: var(--green-900); background: var(--green-050); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
 tr:hover td { background: #fbfefc; }

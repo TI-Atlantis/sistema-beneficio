@@ -15,7 +15,7 @@ export function renderizar(lista) {
   if (!lista.length) {
     const row = elemento('tr');
     const cell = elemento('td', 'empty', 'Nenhum colaborador encontrado.');
-    cell.colSpan = 9;
+    cell.colSpan = 10;
     row.append(cell);
     tbody.append(row);
     return;
@@ -28,6 +28,8 @@ export function renderizar(lista) {
       elemento('td', '', pessoa.nome),
       elemento('td', '', pessoa.depots.join(', ') || '—')
     );
+
+    row.append(elemento('td', '', pessoa.operadoras.join(', ') || '—'));
 
     const opcaoCell = elemento('td');
     const opcoes = [...new Set(pessoa.opcoes.map(item => texto(item.opcao)).filter(Boolean))];
