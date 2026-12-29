@@ -4,6 +4,7 @@ import { lerWorkbook } from './excel.js';
 import { atualizarFiltros, aplicarFiltros } from './filters.js';
 import { $ } from './utils.js';
 import { atualizarIndicadores, renderizar } from './ui.js';
+import { exportarParaExcel } from './export.js';
 
 async function importar() {
   const opcoesFile = $('arquivoOpcoes').files[0];
@@ -45,6 +46,11 @@ function limparFiltros() {
 export function inicializarEventos() {
   $('btnImportar').addEventListener('click', importar);
   $('btnLimpar').addEventListener('click', limparFiltros);
+  $('btnExportar').addEventListener('click', () => {
+    const lista = aplicarFiltros();
+    const resultado = exportarParaExcel(lista);
+    $('status').textContent = resultado.mensagem;
+  });
 
   ['fNome', 'fDepot', 'fOpcao', 'fTipo', 'fSolic'].forEach(id => {
     $(id).addEventListener(id === 'fNome' ? 'input' : 'change', () => {

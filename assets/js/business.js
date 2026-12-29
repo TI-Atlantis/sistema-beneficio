@@ -2,23 +2,40 @@ import { calcularValores } from './calculations.js';
 import { obterOuCriar, rowsDaAba, valorCampo } from './excel.js';
 import { chaveNome, numero, texto } from './utils.js';
 
+const DEPOTS_OPCOES = ['SSZ', 'GJA', 'NAV', 'PGA'];
+//const DEPOTS_OPCOES_OBRIGATORIOS = ['SSZ', 'GJA'];
+
+function abaDeOpcoesParaDepot(nome, depot) {
+  const partes = chaveNome(nome).replace(/[^A-Z0-9]+/g, ' ').split(' ');
+  return partes.includes('OPCOES')
+    && partes.includes('VA')
+    && partes.includes('VR')
+    && partes.includes(depot);
+}
+
 function processarOpcoes(workbook, mapa) {
   const abas = workbook.SheetNames;
   const abaVT = abas.find(nome => chaveNome(nome).includes('OPCOES VT'));
-  const abaGJA = abas.find(nome => chaveNome(nome).includes('OPCOES VA VR GJA'));
-  const abaSSZ = abas.find(nome => chaveNome(nome).includes('OPCOES VA VR SSZ'));
+  const abasPorDepot = DEPOTS_OPCOES.map(depot => [
+    abas.find(nome => abaDeOpcoesParaDepot(nome, depot)),
+    depot
+  ]);
 
-  if (!abaVT || !abaGJA || !abaSSZ) {
-    throw new Error('O arquivo de opções precisa conter as abas OPÇÕES VT - SSZ E GJA, OPÇÕES VA VR GJA e OPÇÕES VA VR SSZ.');
-  }
+  /*const abasObrigatoriasAusentes = DEPOTS_OPCOES_OBRIGATORIOS.some(depot =>
+    !abasPorDepot.some(([aba, depotDaAba]) => aba && depotDaAba === depot)
+  );*/
 
-  for (const [aba, depotFixo] of [[abaGJA, 'GJA'], [abaSSZ, 'SSZ']]) {
+  /*if (!abaVT || abasObrigatoriasAusentes) {
+    throw new Error('O arquivo de opções precisa conter as abas de opções VA/VR dos DEPOTs SSZ e GJA, além da aba de opções VT.');
+  }*/
+
+  for (const [aba, depotFixo] of abasPorDepot) {
     for (const row of rowsDaAba(workbook, aba)) {
       const nome = valorCampo(row, ['NOME']);
       if (!texto(nome)) continue;
 
       const pessoa = obterOuCriar(mapa, {
-        cad: valorCampo(row, ['CAD']),
+        cad: valorCampo(row, ['CAD', 'CADASTRO']),
         nome,
         depot: depotFixo
       });

@@ -52,6 +52,8 @@ button:hover { background: var(--green-800); transform: translateY(-1px); }
 button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #a8dfbe; outline-offset: 2px; }
 .secondary { background: #557267; }
 .secondary:hover { background: #3f5b50; }
+.export-button { background: var(--green-900); }
+.export-button:hover { background: #0d3024; }
 .status { margin: 0; color: var(--green-700); font-size: 13px; }
 .rule-note { margin-bottom: 0; line-height: 1.5; }
 
@@ -60,7 +62,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .stat span { display: block; margin-bottom: 9px; color: var(--ink-500); font-size: 13px; }
 .stat strong { color: var(--green-800); font-size: 25px; }
 
-.filters { display: grid; grid-template-columns: 2fr repeat(4, 1fr) auto; gap: 10px; }
+.filters { display: grid; grid-template-columns: 2fr repeat(4, 1fr) auto auto; gap: 10px; }
 input, select { min-width: 0; width: 100%; padding: 11px 12px; color: var(--ink-900); background: #fff; border: 1px solid #c9ddd1; border-radius: 9px; }
 
 .tabletop { display: flex; align-items: center; justify-content: space-between; }
